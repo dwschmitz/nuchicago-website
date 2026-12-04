@@ -1,22 +1,22 @@
 # Add a person: copy an entry, change the fields. `id` must be unique.
 # role: Faculty | Postdoc | Graduate Student | Undergraduate | Alumni
-# email: optional
+# experiments: optional list, shown as tags, e.g. [SBN, DUNE]
 # photo: optional, file name in public/people/ (initials are shown if omitted)
 - id: blucher
-  name: Prof. Edward Blucher
+  name: Prof. Ed Blucher
   role: Faculty
   photo: blucher.png
-  email: blucher@hep.uchicago.edu
+  experiments: [DUNE]
 - id: fleming
   name: Prof. Bonnie Fleming
   role: Faculty
   photo: fleming.png
-  email: bonnietfleming@uchicago.edu
+  experiments: [SBN, DUNE]
 - id: schmitz
   name: Prof. David Schmitz
   role: Faculty
   photo: schmitz.jpg
-  email: dwschmitz@uchicago.edu
+  experiments: [SBN, DUNE]
 - id: postdoc-1
   name: Alex Example
   role: Postdoc

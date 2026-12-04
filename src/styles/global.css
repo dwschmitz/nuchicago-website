@@ -32,3 +32,5 @@ h2 { margin-top: 2.5rem; }
 .list { list-style: none; padding: 0; }
 .list li { padding: 1rem 0; border-bottom: 1px solid var(--line); }
 .site-footer { text-align: center; color: var(--muted); padding: 2rem 1rem; border-top: 1px solid var(--line); font-size: .9rem; }
+.tags { display: flex; gap: .4rem; flex-wrap: wrap; margin-top: .5rem !important; }
+.tag { background: #f3e4e4; color: var(--maroon); border-radius: 999px; padding: .1rem .7rem; font-size: .85rem; font-weight: 600; }
