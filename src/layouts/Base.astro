@@ -1,9 +1,9 @@
 ---
 import '../styles/global.css';
-const { title = 'Neutrino Group · University of Chicago', description = 'Neutrino physics research at the University of Chicago.' } = Astro.props;
+const { title = 'Neutrino Physics · University of Chicago', description = 'Neutrino physics research at the University of Chicago.' } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const nav = [
-  ['Research', '/research'], ['People', '/people'], ['Publications', '/publications'],
+  ['Research', '/research'], ['The nuChicago Group', '/people'], ['Publications', '/publications'],
   ['News', '/news'], ['Join us', '/join'], ['Contact', '/contact'],
 ];
 const path = Astro.url.pathname.replace(base, '');
@@ -18,7 +18,7 @@ const path = Astro.url.pathname.replace(base, '');
   </head>
   <body>
     <header class="site-header">
-      <a class="brand" href={`${base}/`}>Neutrino Group <span>UChicago</span></a>
+      <a class="brand" href={`${base}/`}><span class="logo"><img src={`${base}/logo.png`} alt="" width="40" height="40" /></span><span>Neutrino Physics at <span class="accent">UChicago</span></span></a>
       <nav>
         {nav.map(([label, href]) => (
           <a href={`${base}${href}`} aria-current={path.startsWith(href) ? 'page' : undefined}>{label}</a>
