@@ -38,3 +38,4 @@ h2 { margin-top: 2.5rem; }
 .tags { display: flex; gap: .4rem; flex-wrap: wrap; margin-top: .5rem !important; }
 .tag { background: #f3e4e4; color: var(--maroon); border-radius: 999px; padding: .1rem .7rem; font-size: .85rem; font-weight: 600; }
 .research-grid { grid-template-columns: repeat(auto-fill, minmax(13.5rem, 1fr)); }
+h1 .accent { color: var(--maroon); }
