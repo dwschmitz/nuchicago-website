@@ -41,6 +41,7 @@ const research = defineCollection({
   schema: z.object({
     title: z.string(),
     blurb: z.string(),
+    order: z.number().default(100),
     image: z.string().optional(),
     link: z.string().optional(),
   }),
