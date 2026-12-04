@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro';
 import { getCollection } from 'astro:content';
 const research = await getCollection('research');
 ---
-<Base title="Research · Neutrino Group">
+<Base title="Research · Neutrino Physics">
   <h1>Research</h1>
   <div class="grid">
     {research.map((r) => <div class="card"><h3>{r.data.title}</h3><p>{r.data.blurb}</p></div>)}
