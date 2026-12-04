@@ -2,7 +2,7 @@
 - id: oscillations
   order: 1
   title: Neutrino Oscillations
-  blurb: "Measure how neutrinos change flavor to learn about mass ordering, CP violation, or new physics."
+  blurb: "Measure how neutrinos change flavor to learn about mass ordering, CP violation, and new physics."
 - id: interactions
   order: 2
   title: Neutrino Interactions
@@ -14,4 +14,4 @@
 - id: bsm
   order: 3
   title: BSM Physics
-  blurb: "Use neutrinos and neutrino detectors to search for evidence of new physics beyond the Standard Model."
+  blurb: "Use neutrinos and neutrino detectors to search for evidence of physics beyond the Standard Model."
