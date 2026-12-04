@@ -7,6 +7,11 @@ const TITLES = {
   'DUNE': 'DUNE Collaboration',
   'Small Author': 'Small Author Papers',
 };
+// Optional "more" link shown at the end of a section.
+const MORE = {
+  'SBN': { label: 'More SBN publications', href: 'https://sbn-nd.fnal.gov/publications.html' },
+  'DUNE': { label: 'More DUNE publications', href: 'https://atwork.dunescience.org/publications/' },
+};
 const pubs = (await getCollection('publications')).sort((a, b) => (b.data.date ?? `${b.data.year}`).localeCompare(a.data.date ?? `${a.data.year}`));
 ---
 <Base title="Publications · Neutrino Group">
@@ -28,6 +33,7 @@ const pubs = (await getCollection('publications')).sort((a, b) => (b.data.date ?
             </li>
           ))}
         </ul>
+        {MORE[g] && <p><a href={MORE[g].href}>{MORE[g].label} &rarr;</a></p>}
       </section>
     );
   })}
