@@ -8,10 +8,10 @@
   title: Neutrino Interactions
   blurb: "Untangling the challenging particle and nuclear physics that determines how neutrinos interact with matter."
 - id: detectors
-  order: 3
+  order: 4
   title: Detector Development
   blurb: "Designing, building, and operating the next generation of neutrino detectors, including SBN and DUNE."
 - id: bsm
-  order: 4
+  order: 3
   title: BSM Physics
   blurb: "Using neutrinos and neutrino detectors to search for evidence of new physics beyond the Standard Model."
