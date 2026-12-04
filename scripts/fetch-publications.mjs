@@ -51,6 +51,9 @@ function formatAuthors(m) {
   if (m.collaborations?.length) {
     // "ICARUS and SBND Collaborations" / "A, B and C Collaborations" / "DUNE Collaboration"
     const names = [...new Set(m.collaborations.map((c) => c.value.replace(/\s+collaborations?$/i, '')))];
+    // Fixed display order: SBND, then ICARUS, then everything else in INSPIRE's order.
+    const rank = (n) => { const i = ['SBND', 'ICARUS'].indexOf(n.toUpperCase()); return i < 0 ? 2 : i; };
+    names.sort((a, b) => rank(a) - rank(b));
     const list = names.length > 1 ? `${names.slice(0, -1).join(', ')} and ${names.at(-1)}` : names[0];
     return `${list} ${names.length > 1 ? 'Collaborations' : 'Collaboration'}`;
   }
