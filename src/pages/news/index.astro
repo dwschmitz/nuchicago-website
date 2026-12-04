@@ -1,0 +1,15 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const news = (await getCollection('news')).sort((a, b) => +b.data.date - +a.data.date);
+---
+<Base title="News · Neutrino Group">
+  <h1>News</h1>
+  <ul class="list">
+    {news.map((n) => (
+      <li><a href={`${base}/news/${n.id}`}><strong>{n.data.title}</strong></a>
+        <div class="meta">{n.data.date.toLocaleDateString('en-US', { dateStyle: 'long', timeZone: 'UTC' })}</div></li>
+    ))}
+  </ul>
+</Base>

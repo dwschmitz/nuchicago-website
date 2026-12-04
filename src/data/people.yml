@@ -1,0 +1,19 @@
+# Add a person: copy an entry, change the fields. `id` must be unique.
+# role: Faculty | Postdoc | Graduate Student | Undergraduate | Alumni
+# photo: optional, file name in public/people/ (initials are shown if omitted)
+- id: pi
+  name: Jane Placeholder
+  role: Faculty
+  interests: Neutrino oscillations, detector R&D
+- id: postdoc-1
+  name: Alex Example
+  role: Postdoc
+  interests: Reactor neutrinos
+- id: student-1
+  name: Sam Sample
+  role: Graduate Student
+  interests: Photodetector calibration
+- id: alum-1
+  name: Pat Past
+  role: Alumni
+  now: Research scientist, Example Lab

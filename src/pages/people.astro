@@ -1,0 +1,17 @@
+---
+import Base from '../layouts/Base.astro';
+import PersonCard from '../components/PersonCard.astro';
+import { getCollection } from 'astro:content';
+const all = await getCollection('people');
+const roles = ['Faculty', 'Postdoc', 'Graduate Student', 'Undergraduate', 'Alumni'];
+---
+<Base title="People · Neutrino Group">
+  <h1>People</h1>
+  {roles.map((role) => {
+    const group = all.filter((p) => p.data.role === role);
+    return group.length > 0 && (
+      <section><h2>{role === 'Alumni' ? 'Alumni' : `${role}s`.replace('Facultys', 'Faculty')}</h2>
+        <div class="grid">{group.map((p) => <PersonCard p={p.data} />)}</div></section>
+    );
+  })}
+</Base>

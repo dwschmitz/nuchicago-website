@@ -1,0 +1,33 @@
+---
+import '../styles/global.css';
+const { title = 'Neutrino Group · University of Chicago', description = 'Neutrino physics research at the University of Chicago.' } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const nav = [
+  ['Research', '/research'], ['People', '/people'], ['Publications', '/publications'],
+  ['News', '/news'], ['Join us', '/join'], ['Contact', '/contact'],
+];
+const path = Astro.url.pathname.replace(base, '');
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <title>{title}</title>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href={`${base}/`}>Neutrino Group <span>UChicago</span></a>
+      <nav>
+        {nav.map(([label, href]) => (
+          <a href={`${base}${href}`} aria-current={path.startsWith(href) ? 'page' : undefined}>{label}</a>
+        ))}
+      </nav>
+    </header>
+    <main><slot /></main>
+    <footer class="site-footer">
+      <p>Department of Physics &amp; Enrico Fermi Institute · The University of Chicago</p>
+    </footer>
+  </body>
+</html>

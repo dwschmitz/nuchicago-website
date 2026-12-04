@@ -1,0 +1,17 @@
+---
+import Base from '../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+const pubs = (await getCollection('publications')).sort((a, b) => b.data.year - a.data.year);
+---
+<Base title="Publications · Neutrino Group">
+  <h1>Publications</h1>
+  <ul class="list">
+    {pubs.map(({ data: p }) => (
+      <li>
+        <strong>{p.link ? <a href={p.link}>{p.title}</a> : p.title}</strong>
+        <div>{p.authors}</div>
+        <div class="meta">{p.venue}, {p.year}</div>
+      </li>
+    ))}
+  </ul>
+</Base>

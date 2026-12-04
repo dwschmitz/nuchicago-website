@@ -1,0 +1,12 @@
+# Add a paper: copy an entry. Newest year is shown first.
+- id: paper-1
+  title: Placeholder measurement of a neutrino quantity
+  authors: J. Placeholder, A. Example, S. Sample
+  venue: Phys. Rev. D
+  year: 2025
+  link: https://inspirehep.net
+- id: paper-2
+  title: Another placeholder result
+  authors: J. Placeholder et al.
+  venue: JINST
+  year: 2024

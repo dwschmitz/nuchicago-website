@@ -1,0 +1,25 @@
+---
+import Base from '../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const research = await getCollection('research');
+const news = (await getCollection('news')).sort((a, b) => +b.data.date - +a.data.date).slice(0, 3);
+---
+<Base>
+  <section class="hero">
+    <h1>Chasing the most elusive particles in the universe</h1>
+    <p>The University of Chicago neutrino group builds detectors and measures neutrinos to answer fundamental questions about matter, energy, and cosmos.</p>
+    <a class="btn" href={`${base}/research`}>Explore our research</a>
+  </section>
+  <h2>What we do</h2>
+  <div class="grid">
+    {research.map((r) => <div class="card"><h3>{r.data.title}</h3><p>{r.data.blurb}</p></div>)}
+  </div>
+  <h2>Latest news</h2>
+  <ul class="list">
+    {news.map((n) => (
+      <li><a href={`${base}/news/${n.id}`}><strong>{n.data.title}</strong></a>
+        <div class="meta">{n.data.date.toLocaleDateString('en-US', { dateStyle: 'long', timeZone: 'UTC' })}</div></li>
+    ))}
+  </ul>
+</Base>
