@@ -17,10 +17,12 @@
   role: Faculty
   photo: schmitz.jpg
   experiments: [DUNE, SBN]
-- id: postdoc-1
-  name: Alex Example
+- id: bhat
+  name: Avinay Bhat
   role: Postdoc
-  interests: Reactor neutrinos
+  photo: bhat.png
+  experiments: [DUNE, SBN]
+  interests: "Low-energy neutrino physics and rare-event searches in LArTPCs, within the short- and long-baseline neutrino experiments at Fermilab."
 - id: student-1
   name: Sam Sample
   role: Graduate Student
