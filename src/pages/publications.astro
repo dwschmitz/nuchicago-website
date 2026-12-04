@@ -7,7 +7,7 @@ const TITLES = {
   'DUNE': 'DUNE Collaboration',
   'Small Author': 'Small Author Papers',
 };
-const pubs = (await getCollection('publications')).sort((a, b) => b.data.year - a.data.year);
+const pubs = (await getCollection('publications')).sort((a, b) => (b.data.date ?? `${b.data.year}`).localeCompare(a.data.date ?? `${a.data.year}`));
 ---
 <Base title="Publications · Neutrino Group">
   <h1>Publications</h1>

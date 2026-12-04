@@ -30,6 +30,7 @@ const publications = defineCollection({
     group: z.enum(['SBN', 'DUNE', 'Small Author']),
     venue: z.string(),
     year: z.number(),
+    date: z.string().optional(), // arXiv date, YYYY-MM-DD; used for ordering
     link: z.string().optional(),
   }),
 });

@@ -4,6 +4,7 @@
   authors: J. Placeholder, A. Example, S. Sample
   venue: Phys. Rev. D
   group: Small Author
+  date: "2025-03-01"
   year: 2025
   link: https://inspirehep.net
 - id: paper-2
@@ -11,4 +12,5 @@
   authors: J. Placeholder et al.
   venue: JINST
   group: Small Author
+  date: "2024-06-01"
   year: 2024

@@ -6,7 +6,7 @@ const AUTHOR_ID = process.env.INSPIRE_AUTHOR_ID || '1055520';
 const OUT = new URL('../src/data/publications.yml', import.meta.url);
 const FIELDS = [
   'titles', 'authors.full_name', 'author_count', 'collaborations', 'publication_info',
-  'arxiv_eprints', 'dois', 'control_number', 'earliest_date',
+  'arxiv_eprints', 'dois', 'control_number', 'earliest_date', 'preprint_date',
 ].join(',');
 
 const MAX_LISTED_AUTHORS = 5;
@@ -28,8 +28,13 @@ function formatGroup(m) {
   return n <= SMALL_AUTHOR_MAX ? 'Small Author' : null;
 }
 
+// arXiv submission date (INSPIRE's preprint_date), falling back to the earliest known date.
+function dateOf(m) {
+  return m.preprint_date || m.earliest_date || '';
+}
+
 function yearOf(m) {
-  return Number((m.earliest_date || '').slice(0, 4)) || new Date().getFullYear();
+  return Number(dateOf(m).slice(0, 4)) || new Date().getFullYear();
 }
 
 function inWindow(group, year) {
@@ -87,6 +92,8 @@ const kept = records
   .filter(({ group, year }) => inWindow(group, year));
 if (kept.length === 0) throw new Error('No publications fall in the configured windows; leaving publications.yml untouched.');
 
+kept.sort((a, b) => dateOf(b.m).localeCompare(dateOf(a.m)));
+
 const entries = kept.map(({ m, group, year }) => {
   return [
     `- id: ${q(`inspire-${m.control_number}`)}`,
@@ -94,6 +101,7 @@ const entries = kept.map(({ m, group, year }) => {
     `  authors: ${q(formatAuthors(m))}`,
     `  venue: ${q(formatVenue(m))}`,
     `  group: ${q(group)}`,
+    `  date: ${q(dateOf(m))}`,
     `  year: ${year}`,
     `  link: ${q(formatLink(m))}`,
   ].join('\n');
