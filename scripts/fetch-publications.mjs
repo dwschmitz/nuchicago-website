@@ -43,7 +43,12 @@ function shortName(full) {
 }
 
 function formatAuthors(m) {
-  if (m.collaborations?.length) return `${m.collaborations[0].value} Collaboration`;
+  if (m.collaborations?.length) {
+    // "ICARUS and SBND Collaborations" / "A, B and C Collaborations" / "DUNE Collaboration"
+    const names = [...new Set(m.collaborations.map((c) => c.value.replace(/\s+collaborations?$/i, '')))];
+    const list = names.length > 1 ? `${names.slice(0, -1).join(', ')} and ${names.at(-1)}` : names[0];
+    return `${list} ${names.length > 1 ? 'Collaborations' : 'Collaboration'}`;
+  }
   const names = (m.authors || []).map((a) => shortName(a.full_name));
   if (names.length <= MAX_LISTED_AUTHORS) return names.join(', ');
   return `${names[0]} et al.`;
