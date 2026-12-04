@@ -1,19 +1,24 @@
 ---
 import Base from '../layouts/Base.astro';
 import { getCollection } from 'astro:content';
-const GROUPS = ['Small Author', 'SBND Collaboration', 'DUNE Collaboration', 'Other'];
+const GROUPS = ['SBN', 'DUNE', 'Small Author'];
+const TITLES = {
+  'SBN': 'SBN Collaborations (SBND & ICARUS)',
+  'DUNE': 'DUNE Collaboration',
+  'Small Author': 'Small Author Papers',
+};
 const pubs = (await getCollection('publications')).sort((a, b) => b.data.year - a.data.year);
 ---
 <Base title="Publications · Neutrino Group">
   <h1>Publications</h1>
   <p class="meta">
-    {GROUPS.map((g, i) => <><a href={`#${g.replace(/\s+/g, '-').toLowerCase()}`}>{g}</a>{i < GROUPS.length - 1 && ' · '}</>)}
+    {GROUPS.map((g, i) => <><a href={`#${g.replace(/\s+/g, '-').toLowerCase()}`}>{TITLES[g]}</a>{i < GROUPS.length - 1 && ' · '}</>)}
   </p>
   {GROUPS.map((g) => {
     const items = pubs.filter((p) => p.data.group === g);
     return items.length > 0 && (
       <section id={g.replace(/\s+/g, '-').toLowerCase()}>
-        <h2>{g} <span class="meta">({items.length})</span></h2>
+        <h2>{TITLES[g]} <span class="meta">({items.length})</span></h2>
         <ul class="list">
           {items.map(({ data: p }) => (
             <li>

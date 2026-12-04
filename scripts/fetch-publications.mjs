@@ -12,15 +12,28 @@ const FIELDS = [
 const MAX_LISTED_AUTHORS = 5;
 const SMALL_AUTHOR_MAX = 10; // no collaboration and at most this many authors => "Small Author"
 
-// Category shown on the Publications page. Add a new collaboration by adding a line here
-// (and the same name to the `group` list in src/content.config.ts and GROUPS in publications.astro).
+// How far back each group goes. A window of N means the current year plus the N previous
+// calendar years (in 2026 with N=2: 2024, 2025, 2026). Papers in no group are not listed.
+const WINDOW_YEARS = { 'SBN': 2, 'DUNE': 2, 'Small Author': 5 };
+
+// Category shown on the Publications page, or null to leave the paper out.
+// To add a collaboration, add it here and to `group` in src/content.config.ts
+// and GROUPS in src/pages/publications.astro.
 function formatGroup(m) {
   const collabs = (m.collaborations || []).map((c) => c.value.toUpperCase());
-  if (collabs.some((c) => c.includes('SBND'))) return 'SBND Collaboration';
-  if (collabs.some((c) => c.includes('DUNE'))) return 'DUNE Collaboration';
-  if (collabs.length > 0) return 'Other';
+  if (collabs.some((c) => c.includes('SBND') || c.includes('ICARUS'))) return 'SBN';
+  if (collabs.some((c) => c.includes('DUNE'))) return 'DUNE';
+  if (collabs.length > 0) return null;
   const n = m.author_count ?? (m.authors || []).length;
-  return n <= SMALL_AUTHOR_MAX ? 'Small Author' : 'Other';
+  return n <= SMALL_AUTHOR_MAX ? 'Small Author' : null;
+}
+
+function yearOf(m) {
+  return Number((m.earliest_date || '').slice(0, 4)) || new Date().getFullYear();
+}
+
+function inWindow(group, year) {
+  return group !== null && year >= new Date().getFullYear() - WINDOW_YEARS[group];
 }
 
 function shortName(full) {
@@ -69,18 +82,24 @@ const q = (s) => JSON.stringify(s); // JSON strings are valid YAML scalars
 const records = await fetchAll();
 if (records.length === 0) throw new Error('INSPIRE returned no records; leaving publications.yml untouched.');
 
-const entries = records.map((m) => {
-  const year = Number((m.earliest_date || '').slice(0, 4)) || new Date().getFullYear();
+const kept = records
+  .map((m) => ({ m, group: formatGroup(m), year: yearOf(m) }))
+  .filter(({ group, year }) => inWindow(group, year));
+if (kept.length === 0) throw new Error('No publications fall in the configured windows; leaving publications.yml untouched.');
+
+const entries = kept.map(({ m, group, year }) => {
   return [
     `- id: ${q(`inspire-${m.control_number}`)}`,
     `  title: ${q(m.titles?.[0]?.title || 'Untitled')}`,
     `  authors: ${q(formatAuthors(m))}`,
     `  venue: ${q(formatVenue(m))}`,
-    `  group: ${q(formatGroup(m))}`,
+    `  group: ${q(group)}`,
     `  year: ${year}`,
     `  link: ${q(formatLink(m))}`,
   ].join('\n');
 });
 
 writeFileSync(OUT, `# AUTO-GENERATED from INSPIRE author ${AUTHOR_ID} by scripts/fetch-publications.mjs\n# (re-generated on every deploy; edit the script, not this file)\n${entries.join('\n')}\n`);
-console.log(`Wrote ${entries.length} publications.`);
+const counts = {};
+for (const { group } of kept) counts[group] = (counts[group] || 0) + 1;
+console.log(`Fetched ${records.length} records; wrote ${entries.length}:`, counts);
