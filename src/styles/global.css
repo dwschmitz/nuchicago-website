@@ -26,7 +26,7 @@ h2 { margin-top: 2.5rem; }
 .card { background: var(--card); border: 1px solid var(--line); border-radius: .75rem; padding: 1.25rem; }
 .card h3 { margin: 0 0 .4rem; }
 .card p { margin: 0; color: var(--muted); }
-.avatar { width: 4.5rem; height: 4.5rem; border-radius: 50%; background: var(--maroon); color: #fff;
+.avatar { width: 6rem; height: 6rem; border-radius: 50%; background: var(--maroon); color: #fff;
   display: grid; place-items: center; font-weight: 700; font-size: 1.3rem; margin-bottom: .75rem; object-fit: cover; }
 .meta { color: var(--muted); font-size: .9rem; }
 .list { list-style: none; padding: 0; }

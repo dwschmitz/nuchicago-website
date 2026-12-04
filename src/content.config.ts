@@ -17,6 +17,7 @@ const people = defineCollection({
     role: z.enum(['Faculty', 'Postdoc', 'Graduate Student', 'Undergraduate', 'Alumni']),
     interests: z.string().optional(),
     photo: z.string().optional(),
+    email: z.string().optional(),
     link: z.string().optional(),
     now: z.string().optional(), // alumni: current position
   }),

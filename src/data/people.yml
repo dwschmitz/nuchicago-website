@@ -1,10 +1,22 @@
 # Add a person: copy an entry, change the fields. `id` must be unique.
 # role: Faculty | Postdoc | Graduate Student | Undergraduate | Alumni
+# email: optional
 # photo: optional, file name in public/people/ (initials are shown if omitted)
-- id: pi
-  name: Jane Placeholder
+- id: blucher
+  name: Prof. Edward Blucher
   role: Faculty
-  interests: Neutrino oscillations, detector R&D
+  photo: blucher.png
+  email: blucher@hep.uchicago.edu
+- id: fleming
+  name: Prof. Bonnie Fleming
+  role: Faculty
+  photo: fleming.png
+  email: bonnietfleming@uchicago.edu
+- id: schmitz
+  name: Prof. David Schmitz
+  role: Faculty
+  photo: schmitz.jpg
+  email: dwschmitz@uchicago.edu
 - id: postdoc-1
   name: Alex Example
   role: Postdoc
