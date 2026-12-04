@@ -2,16 +2,16 @@
 - id: oscillations
   order: 1
   title: Neutrino Oscillations
-  blurb: "Measuring how neutrinos change flavor to learn about mass ordering, CP violation, or new physics."
+  blurb: "Measure how neutrinos change flavor to learn about mass ordering, CP violation, or new physics."
 - id: interactions
   order: 2
   title: Neutrino Interactions
-  blurb: "Untangling the challenging particle and nuclear physics that determines how neutrinos interact with matter."
+  blurb: "Untangle the challenging particle and nuclear physics that determines how neutrinos interact with matter."
 - id: detectors
   order: 4
   title: Detector Development
-  blurb: "Designing, building, and operating the next generation of neutrino detectors, including SBN and DUNE."
+  blurb: "Design, build, and operate the next generation of neutrino detectors, including SBN and DUNE."
 - id: bsm
   order: 3
   title: BSM Physics
-  blurb: "Using neutrinos and neutrino detectors to search for evidence of new physics beyond the Standard Model."
+  blurb: "Use neutrinos and neutrino detectors to search for evidence of new physics beyond the Standard Model."
