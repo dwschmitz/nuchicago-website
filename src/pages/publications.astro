@@ -23,7 +23,7 @@ const pubs = (await getCollection('publications')).sort((a, b) => (b.data.date ?
     const items = pubs.filter((p) => p.data.group === g);
     return items.length > 0 && (
       <section id={g.replace(/\s+/g, '-').toLowerCase()}>
-        <h2>{TITLES[g]} <span class="meta">({items.length})</span></h2>
+        <h2>{TITLES[g]}</h2>
         <ul class="list">
           {items.map(({ data: p }) => (
             <li>
