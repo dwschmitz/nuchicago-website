@@ -27,6 +27,7 @@ const publications = defineCollection({
   schema: z.object({
     title: z.string(),
     authors: z.string(),
+    group: z.enum(['Small Author', 'SBND Collaboration', 'DUNE Collaboration', 'Other']).default('Other'),
     venue: z.string(),
     year: z.number(),
     link: z.string().optional(),

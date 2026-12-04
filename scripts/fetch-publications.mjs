@@ -10,6 +10,18 @@ const FIELDS = [
 ].join(',');
 
 const MAX_LISTED_AUTHORS = 5;
+const SMALL_AUTHOR_MAX = 10; // no collaboration and at most this many authors => "Small Author"
+
+// Category shown on the Publications page. Add a new collaboration by adding a line here
+// (and the same name to the `group` list in src/content.config.ts and GROUPS in publications.astro).
+function formatGroup(m) {
+  const collabs = (m.collaborations || []).map((c) => c.value.toUpperCase());
+  if (collabs.some((c) => c.includes('SBND'))) return 'SBND Collaboration';
+  if (collabs.some((c) => c.includes('DUNE'))) return 'DUNE Collaboration';
+  if (collabs.length > 0) return 'Other';
+  const n = m.author_count ?? (m.authors || []).length;
+  return n <= SMALL_AUTHOR_MAX ? 'Small Author' : 'Other';
+}
 
 function shortName(full) {
   const [last, first = ''] = full.split(',').map((s) => s.trim());
@@ -64,6 +76,7 @@ const entries = records.map((m) => {
     `  title: ${q(m.titles?.[0]?.title || 'Untitled')}`,
     `  authors: ${q(formatAuthors(m))}`,
     `  venue: ${q(formatVenue(m))}`,
+    `  group: ${q(formatGroup(m))}`,
     `  year: ${year}`,
     `  link: ${q(formatLink(m))}`,
   ].join('\n');
