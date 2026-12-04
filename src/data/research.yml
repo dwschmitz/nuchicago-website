@@ -1,9 +1,13 @@
+# Boxes are shown in `order` (lowest first).
 - id: oscillations
+  order: 1
   title: Neutrino Oscillations
-  blurb: "Placeholder: measuring how neutrinos change flavor to learn about mass ordering and CP violation."
+  blurb: "Measuring how neutrinos change flavor to learn about mass ordering, CP violation, and new physics."
 - id: detectors
+  order: 2
   title: Detector Development
   blurb: "Placeholder: building the next generation of photodetectors and liquid-scintillator targets."
 - id: astro
+  order: 3
   title: Astrophysical Neutrinos
   blurb: "Placeholder: using neutrinos from the Sun and supernovae as messengers from the cosmos."
