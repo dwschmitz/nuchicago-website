@@ -1,6 +1,6 @@
 # Add a person: copy an entry, change the fields. `id` must be unique.
 # role: Faculty | Postdoc | Graduate Student | Undergraduate | Alumni
-# experiments: optional list, shown as tags, e.g. [SBN, DUNE]
+# experiments: optional list, shown as tags, e.g. [DUNE, SBN]
 # photo: optional, file name in public/people/ (initials are shown if omitted)
 - id: blucher
   name: Prof. Ed Blucher
@@ -11,12 +11,12 @@
   name: Prof. Bonnie Fleming
   role: Faculty
   photo: fleming.png
-  experiments: [SBN, DUNE]
+  experiments: [DUNE, SBN]
 - id: schmitz
   name: Prof. David Schmitz
   role: Faculty
   photo: schmitz.jpg
-  experiments: [SBN, DUNE]
+  experiments: [DUNE, SBN]
 - id: postdoc-1
   name: Alex Example
   role: Postdoc
