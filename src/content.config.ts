@@ -3,10 +3,12 @@ import { glob, file } from 'astro/loaders';
 
 const news = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/news' }),
-  schema: z.object({
+  schema: ({ image }) => z.object({
     title: z.string(),
     date: z.coerce.date(),
-    image: z.string().optional(),
+    // Optional small photos shown under the title on the News page,
+    // e.g. thumbnails: [../../assets/news/photo1.jpg, ../../assets/news/photo2.jpg]
+    thumbnails: z.array(image()).optional(),
   }),
 });
 
