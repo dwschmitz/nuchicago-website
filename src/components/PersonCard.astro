@@ -5,7 +5,10 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 ---
 <div class="card">
   {p.photo
-    ? <img class="avatar" src={`${base}/people/${p.photo}`} alt={p.name} />
+    ? <span class="avatar photo">
+        <img src={`${base}/people/${p.photo}`} alt={p.name}
+          style={`object-position: ${p.photoPosition ?? '50% 50%'}; transform: scale(${p.photoZoom ?? 1}); transform-origin: ${p.photoOrigin ?? '50% 50%'};`} />
+      </span>
     : <div class="avatar" aria-hidden="true">{initials}</div>}
   <h3>{p.link ? <a href={p.link}>{p.name}</a> : p.name}</h3>
   {p.experiments && <p class="tags">{p.experiments.map((e) => <span class="tag">{e}</span>)}</p>}

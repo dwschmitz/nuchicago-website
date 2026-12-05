@@ -3,6 +3,7 @@
 # role: Faculty | Postdoc | Graduate Student | Undergraduate | Alumni
 # experiments: optional list, shown as tags, e.g. [DUNE, SBN]
 # photo: optional, file name in public/people/ (initials are shown if omitted)
+# photoPosition / photoZoom / photoOrigin: optional display tweaks, e.g. "50% 0%", 1.4, "53.5% 10.5%"
 - id: blucher
   order: 1
   name: Prof. Ed Blucher
@@ -13,7 +14,10 @@
   order: 3
   name: Prof. Bonnie Fleming
   role: Faculty
-  photo: fleming.png
+  photo: fleming.jpg
+  photoPosition: "50% 0%"
+  photoZoom: 1.4
+  photoOrigin: "53.5% 10.5%"
   experiments: [DUNE, SBN]
 - id: schmitz
   order: 2
