@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro';
 import PersonCard from '../components/PersonCard.astro';
 import { getCollection } from 'astro:content';
-const all = await getCollection('people');
+const all = (await getCollection('people')).sort((a, b) => a.data.order - b.data.order);
 const roles = ['Faculty', 'Postdoc', 'Graduate Student', 'Undergraduate', 'Alumni'];
 ---
 <Base title="The nuChicago Group · Neutrino Physics">

@@ -16,6 +16,7 @@ const people = defineCollection({
   loader: file('src/data/people.yml'),
   schema: z.object({
     name: z.string(),
+    order: z.number().default(100),
     role: z.enum(['Faculty', 'Postdoc', 'Graduate Student', 'Undergraduate', 'Alumni']),
     interests: z.string().optional(),
     photo: z.string().optional(),
