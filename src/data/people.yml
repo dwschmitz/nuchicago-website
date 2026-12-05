@@ -1,18 +1,22 @@
 # Add a person: copy an entry, change the fields. `id` must be unique.
+# order: optional number; lowest first within each section (otherwise alphabetical by id)
 # role: Faculty | Postdoc | Graduate Student | Undergraduate | Alumni
 # experiments: optional list, shown as tags, e.g. [DUNE, SBN]
 # photo: optional, file name in public/people/ (initials are shown if omitted)
 - id: blucher
+  order: 1
   name: Prof. Ed Blucher
   role: Faculty
   photo: blucher.png
   experiments: [DUNE]
 - id: fleming
+  order: 3
   name: Prof. Bonnie Fleming
   role: Faculty
   photo: fleming.png
   experiments: [DUNE, SBN]
 - id: schmitz
+  order: 2
   name: Prof. David Schmitz
   role: Faculty
   photo: schmitz.jpg
