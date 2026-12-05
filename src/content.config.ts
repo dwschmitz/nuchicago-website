@@ -20,6 +20,10 @@ const people = defineCollection({
     role: z.enum(['Faculty', 'Postdoc', 'Graduate Student', 'Undergraduate', 'Alumni']),
     interests: z.string().optional(),
     photo: z.string().optional(),
+    // Optional display tweaks for photos (the image file is never modified):
+    photoPosition: z.string().optional(), // which part of the photo stays in the circle, e.g. '50% 0%'
+    photoZoom: z.number().optional(), // 1 = no zoom
+    photoOrigin: z.string().optional(), // point the zoom is anchored to, e.g. '55% 0%'
     experiments: z.array(z.string()).optional(),
     link: z.string().optional(),
     now: z.string().optional(), // alumni: current position
