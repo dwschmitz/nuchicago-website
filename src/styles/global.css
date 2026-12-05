@@ -42,3 +42,5 @@ h1 .accent { color: var(--maroon); }
 .tags + p { margin-top: .6rem; }
 
 main img { max-width: 100%; height: auto; border-radius: .5rem; display: block; margin: 1.25rem 0; }
+.thumbs { display: flex; gap: .5rem; margin-top: .6rem; }
+.thumbs img { width: 7.5rem; height: 5rem; object-fit: cover; border-radius: .4rem; display: block; }

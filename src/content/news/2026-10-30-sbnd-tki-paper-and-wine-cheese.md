@@ -1,6 +1,9 @@
 ---
 title: SBND releases transverse kinematic imbalance measurements; Mun Jung Jung presents at Fermilab Wine & Cheese
 date: 2026-10-30
+thumbnails:
+  - ../../assets/news/wine-cheese-talk.jpg
+  - ../../assets/news/wine-cheese-audience.jpg
 ---
 The SBND Collaboration has released its measurements of transverse kinematic imbalance variables in muon neutrino charged-current interactions on argon with a single proton and no pions in the final state. Read the paper on arXiv: [arXiv:2610.39042](https://arxiv.org/abs/2610.39042).
 

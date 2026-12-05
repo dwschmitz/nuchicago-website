@@ -7,6 +7,7 @@ Built with [Astro](https://astro.build). All content lives in plain text files, 
 | To do this | Edit this |
 |---|---|
 | Post news | Add a Markdown file to `src/content/news/` (copy an existing one; `title` and `date` go at the top) |
+| Show thumbnails on the News page | In the news file's top section, list photos under `thumbnails:` (see the existing news files); photos live in `src/assets/news/` |
 | Add a person | Add an entry to `src/data/people.yml`; optional photo goes in `public/people/` |
 | Add a paper | Add an entry to `src/data/publications.yml` |
 | Change research blurbs | `src/data/research.yml` |
