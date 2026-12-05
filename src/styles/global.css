@@ -21,7 +21,8 @@ h2 { margin-top: 2.5rem; }
 .hero { margin: -2rem -1.25rem 2rem; padding: 6rem 1.5rem; color: #fff; text-align: center;
   background: radial-gradient(circle at 20% 20%, #a31f1f 0, transparent 40%),
               radial-gradient(circle at 80% 70%, #3b0a0a 0, transparent 50%), #5a0000; }
-.hero h1 { font-size: clamp(2rem, 6vw, 3.5rem); }
+.hero h1 { font-size: clamp(1.6rem, 4.2vw, 2.8rem); }
+@media (max-width: 700px) { .hero-br { display: none; } .hero h1 { font-size: 2rem; } }
 .hero p { max-width: 38rem; margin: 0 auto 1.5rem; font-size: 1.2rem; opacity: .9; }
 .btn { display: inline-block; padding: .7rem 1.4rem; border-radius: 999px; background: #fff; color: var(--maroon);
   font-weight: 600; text-decoration: none; }
