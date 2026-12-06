@@ -56,3 +56,8 @@ main img { max-width: 100%; height: auto; border-radius: .5rem; display: block; 
 .card.person .avatar { width: 6.75rem; height: 6.75rem; margin-bottom: 0; flex: none; }
 .card.person h3 { margin: 0; font-size: 1.05rem; line-height: 1.3; }
 .card.person .tags { margin-top: .4rem !important; }
+
+.nobel-grid { grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr)); }
+.card.nobel { padding: 1.25rem; }
+.card.nobel p { color: var(--ink); line-height: 1.55; }
+.nobel-year { font-size: 1.8rem; font-weight: 800; color: var(--maroon); letter-spacing: -.02em; margin-bottom: .4rem; }

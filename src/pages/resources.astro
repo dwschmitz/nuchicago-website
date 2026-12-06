@@ -1,0 +1,18 @@
+---
+import Base from '../layouts/Base.astro';
+import { getCollection, render } from 'astro:content';
+const prizes = (await getCollection('nobel')).sort((a, b) => b.data.year - a.data.year);
+const items = await Promise.all(prizes.map(async (p) => ({ year: p.data.year, Content: (await render(p)).Content })));
+---
+<Base title="nuResources · Neutrino Physics">
+  <h1><span class="accent">nu</span>Resources</h1>
+  <h2>There have been five Nobel Prizes awarded for discoveries in neutrino physics:</h2>
+  <div class="grid nobel-grid">
+    {items.map(({ year, Content }) => (
+      <div class="card nobel">
+        <div class="nobel-year">{year}</div>
+        <Content />
+      </div>
+    ))}
+  </div>
+</Base>
