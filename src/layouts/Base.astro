@@ -18,12 +18,17 @@ const path = Astro.url.pathname.replace(base, '');
   </head>
   <body>
     <header class="site-header">
-      <a class="brand" href={`${base}/`}><span class="logo"><img src={`${base}/logo.png`} alt="" width="40" height="40" /></span><span>Neutrino Physics at <span class="accent">UChicago</span></span></a>
-      <nav>
-        {nav.map(([label, href]) => (
-          <a href={`${base}${href}`} aria-current={path.startsWith(href) ? 'page' : undefined}>{label}</a>
-        ))}
-      </nav>
+      <div class="brand-row">
+        <a class="brand" href={`${base}/`}>Neutrino Physics at <span class="accent">UChicago</span></a>
+      </div>
+      <div class="nav-stripe">
+        <a class="nav-logo" href={`${base}/`} aria-label="Home"><img src={`${base}/logo.png`} alt="" width="40" height="40" /></a>
+        <nav>
+          {nav.map(([label, href]) => (
+            <a href={`${base}${href}`} aria-current={path.startsWith(href) ? 'page' : undefined}>{label}</a>
+          ))}
+        </nav>
+      </div>
     </header>
     <main><slot /></main>
     <footer class="site-footer">
