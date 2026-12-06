@@ -27,6 +27,7 @@ const people = defineCollection({
     experiments: z.array(z.string()).optional(),
     link: z.string().optional(),
     now: z.string().optional(), // alumni: current position
+    thesis: z.string().optional(), // alumni: link to PhD dissertation
   }),
 });
 
