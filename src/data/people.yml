@@ -7,13 +7,13 @@
 # photoPosition / photoZoom / photoOrigin: optional display tweaks, e.g. "50% 0%", 1.4, "53.5% 10.5%"
 - id: blucher
   order: 1
-  name: Prof. Ed Blucher
+  name: Ed Blucher
   role: Faculty
   photo: blucher.png
   experiments: [DUNE]
 - id: fleming
   order: 3
-  name: Prof. Bonnie Fleming
+  name: Bonnie Fleming
   role: Faculty
   photo: fleming.jpg
   photoPosition: "50% 0%"
@@ -22,7 +22,7 @@
   experiments: [DUNE, SBN]
 - id: schmitz
   order: 2
-  name: Prof. David Schmitz
+  name: David Schmitz
   role: Faculty
   photo: schmitz.jpg
   experiments: [DUNE, SBN]
