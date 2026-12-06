@@ -6,7 +6,7 @@ const items = await Promise.all(prizes.map(async (p) => ({ year: p.data.year, Co
 ---
 <Base title="nuResources · Neutrino Physics">
   <h1><span class="accent">nu</span>Resources</h1>
-  <h2>Nobel Prizes for discoveries in neutrino physics</h2>
+  <h2>There have been five Nobel Prizes awarded for discoveries in neutrino physics:</h2>
   <div class="grid nobel-grid">
     {items.map(({ year, Content }) => (
       <div class="card nobel">
