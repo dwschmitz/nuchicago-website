@@ -12,6 +12,11 @@ const news = defineCollection({
   }),
 });
 
+const nobel = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/nobel' }),
+  schema: z.object({ year: z.number() }),
+});
+
 const people = defineCollection({
   loader: file('src/data/people.yml'),
   schema: z.object({
@@ -55,4 +60,4 @@ const research = defineCollection({
   }),
 });
 
-export const collections = { news, people, publications, research };
+export const collections = { news, nobel, people, publications, research };
