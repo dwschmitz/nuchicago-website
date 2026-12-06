@@ -11,7 +11,7 @@ const roles = ['Faculty', 'Postdoc', 'Graduate Student', 'Undergraduate', 'Alumn
     const group = all.filter((p) => p.data.role === role);
     return group.length > 0 && (
       <section><h2>{role === 'Alumni' ? 'Alumni' : `${role}s`.replace('Facultys', 'Faculty')}</h2>
-        <div class="grid">{group.map((p) => <PersonCard p={p.data} />)}</div></section>
+        <div class="grid people-grid">{group.map((p) => <PersonCard p={p.data} />)}</div></section>
     );
   })}
 </Base>
