@@ -100,6 +100,10 @@
   photo: putnam.png
   experiments: [SBN]
   now: Lederman Fellow, FNAL
+  thesisYear: 2024
+  thesisTitle: Search for New Physics through a Long-Lived Di-Muon Resonance in the NuMI Beam with the ICARUS Detector
+  thesis: https://knowledge.uchicago.edu/records/xhfrn-3py95
+
 - id: tung-alum
   name: Lynn Tung
   role: Alumni
