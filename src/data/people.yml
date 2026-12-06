@@ -46,6 +46,21 @@
   role: Graduate Student
   photo: king.png
   experiments: [SBN]
+- id: rowe
+  name: Nathaniel Rowe
+  role: Graduate Student
+  photo: rowe.jpg
+  experiments: [SBN]
+- id: das
+  name: Snehadri Das
+  role: Graduate Student
+  photo: das.jpg
+  experiments: [SBN]
+- id: field
+  name: Elizabeth Field
+  role: Graduate Student
+  photo: field.jpg
+  experiments: [SBN]
 - id: jung
   name: Mun Jung Jung
   role: Alumni
