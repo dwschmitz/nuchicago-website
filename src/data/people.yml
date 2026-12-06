@@ -88,6 +88,8 @@
   photo: miller.jpg
   experiments: [SBN]
   now: Science Reporter, New York Times
+  thesisYear: 2023
+  thesisTitle: Measurements of the Exclusive Differential Charged Current Cross Section for Electron Neutrinos on Argon with the NuMI Dataset in MicroBooNE
   thesis: https://knowledge.uchicago.edu/records/70t57-03t19
 - id: putnam
   name: Gray Putnam
