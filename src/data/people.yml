@@ -40,7 +40,23 @@
   role: Graduate Student
   photo: king.png
   experiments: [SBN]
-- id: alum-1
-  name: Pat Past
+- id: jung
+  name: Mun Jung Jung
   role: Alumni
-  now: Research scientist, Example Lab
+  photo: jung.jpg
+  now: Chamberlain Fellow, LBNL
+- id: liu
+  name: Yinrui Liu
+  role: Alumni
+  photo: liu.jpg
+  now: Postdoc, Columbia University
+- id: miller
+  name: Katrina Miller
+  role: Alumni
+  photo: miller.jpg
+  now: Science Reporter, New York Times
+- id: putnam
+  name: Gray Putnam
+  role: Alumni
+  photo: putnam.png
+  now: Lederman Fellow, FNAL
