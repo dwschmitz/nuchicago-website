@@ -7,7 +7,7 @@ body { margin: 0; font-family: var(--font); color: var(--ink); background: var(-
 a { color: var(--maroon); }
 main { max-width: 64rem; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
 .site-header { display: flex; flex-wrap: wrap; gap: .5rem 2rem; align-items: center; justify-content: space-between;
-  padding: 1rem 1.5rem; background: var(--card); border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 10; }
+  padding: 1rem 1.5rem; background: var(--card); border-bottom: 2px solid var(--maroon); position: sticky; top: 0; z-index: 10; }
 .brand { font-weight: 700; text-decoration: none; color: var(--ink); font-size: 1.15rem; }
 .brand { display: inline-flex; align-items: center; gap: .7rem; }
 .brand .accent { color: var(--maroon); }
