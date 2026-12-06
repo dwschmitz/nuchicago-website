@@ -68,6 +68,7 @@
   photo: white.png
   experiments: [DUNE]
 - id: jung
+  order: 2
   name: Mun Jung Jung
   role: Alumni
   photo: jung.jpg
@@ -77,6 +78,7 @@
   thesisTitle: Measurements of the Quasielastic Scattering of Muon Neutrinos on Argon at the Short-Baseline Near Detector
   thesis: https://knowledge.uchicago.edu/records/ghgag-tpk35
 - id: liu
+  order: 3
   name: Yinrui Liu
   role: Alumni
   photo: liu.jpg
@@ -86,6 +88,7 @@
   thesisTitle: Hadron-Argon Cross-Section Measurements at Protodune
   thesis: https://knowledge.uchicago.edu/records/vqnr2-8nn86
 - id: miller
+  order: 5
   name: Katrina Miller
   role: Alumni
   photo: miller.jpg
@@ -95,6 +98,7 @@
   thesisTitle: Measurements of the Exclusive Differential Charged Current Cross Section for Electron Neutrinos on Argon with the NuMI Dataset in MicroBooNE
   thesis: https://knowledge.uchicago.edu/records/70t57-03t19
 - id: putnam
+  order: 4
   name: Gray Putnam
   role: Alumni
   photo: putnam.png
@@ -105,6 +109,7 @@
   thesis: https://knowledge.uchicago.edu/records/xhfrn-3py95
 
 - id: tung-alum
+  order: 1
   name: Lynn Tung
   role: Alumni
   photo: tung.jpg
