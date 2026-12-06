@@ -62,6 +62,11 @@
   role: Graduate Student
   photo: field.jpg
   experiments: [SBN]
+- id: white
+  name: Angela White
+  role: Graduate Student
+  photo: white.png
+  experiments: [DUNE]
 - id: jung
   name: Mun Jung Jung
   role: Alumni
