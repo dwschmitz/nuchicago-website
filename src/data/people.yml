@@ -31,6 +31,11 @@
   role: Postdoc
   photo: bhat.png
   experiments: [DUNE, SBN]
+- id: tung
+  name: Lynn Tung
+  role: Postdoc
+  photo: tung.jpg
+  experiments: [SBN]
 - id: hinkle
   name: Elise Hinkle
   role: Graduate Student
@@ -65,3 +70,9 @@
   photo: putnam.png
   experiments: [SBN]
   now: Lederman Fellow, FNAL
+- id: tung-alum
+  name: Lynn Tung
+  role: Alumni
+  photo: tung.jpg
+  experiments: [SBN]
+  now: Postdoc, UChicago
