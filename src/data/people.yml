@@ -4,6 +4,7 @@
 # experiments: optional list, shown as tags, e.g. [DUNE, SBN]
 # photo: optional, file name in public/people/ (initials are shown if omitted)
 # thesis: optional (alumni), link to the PhD dissertation
+# thesisYear, thesisTitle: optional; with thesis, shown as "PhD <year>: <title>" (title is the link)
 # photoPosition / photoZoom / photoOrigin: optional display tweaks, e.g. "50% 0%", 1.4, "53.5% 10.5%"
 - id: blucher
   order: 1
@@ -67,6 +68,9 @@
   photo: jung.jpg
   experiments: [SBN]
   now: Chamberlain Fellow, LBNL
+  thesisYear: 2026
+  thesisTitle: Measurements of the Quasielastic Scattering of Muon Neutrinos on Argon at the Short-Baseline Near Detector
+  thesis: https://knowledge.uchicago.edu/records/ghgag-tpk35
 - id: liu
   name: Yinrui Liu
   role: Alumni

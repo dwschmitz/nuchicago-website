@@ -33,6 +33,8 @@ const people = defineCollection({
     link: z.string().optional(),
     now: z.string().optional(), // alumni: current position
     thesis: z.string().optional(), // alumni: link to PhD dissertation
+    thesisYear: z.number().optional(),
+    thesisTitle: z.string().optional(),
   }),
 });
 
