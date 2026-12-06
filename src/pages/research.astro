@@ -1,11 +1,41 @@
 ---
 import Base from '../layouts/Base.astro';
 import { getCollection } from 'astro:content';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const research = (await getCollection('research')).sort((a, b) => a.data.order - b.data.order);
+// DRAFT panels: swap the photo files in public/ and edit the text here.
+const panels = [
+  {
+    id: 'dune', label: 'DUNE', title: 'Deep Underground Neutrino Experiment',
+    text: 'DUNE will send the world’s most intense neutrino beam 1,300 km from Fermilab to giant liquid-argon detectors a mile underground in South Dakota. Our group works on detector reconstruction and on the cross-section measurements that DUNE’s oscillation results depend on.',
+    facts: [['1,300 km', 'baseline'], ['Liquid argon', 'detector technology'], ['Fermilab → SURF', 'beam and far site']],
+    photo: `${base}/placeholders/dune.svg`, link: 'https://atwork.dunescience.org/', linkText: 'Visit the DUNE site',
+  },
+  {
+    id: 'sbn', label: 'SBN', title: 'Short-Baseline Neutrino Program',
+    text: 'SBN places three liquid-argon detectors, SBND, MicroBooNE and ICARUS, in Fermilab’s Booster Neutrino Beam to search for sterile neutrinos and measure neutrino–argon interactions with unprecedented statistics. Our group analyzes data from SBND and ICARUS.',
+    facts: [['3 detectors', 'SBND, MicroBooNE, ICARUS'], ['110 m · 470 m · 600 m', 'distance from the beam target'], ['Liquid argon', 'detector technology']],
+    photo: `${base}/placeholders/sbn.svg`, link: 'https://sbn-nd.fnal.gov/', linkText: 'Visit the SBN site',
+  },
+];
 ---
 <Base title="Research · Neutrino Physics">
   <h1>Research</h1>
   <div class="grid research-grid">
     {research.map((r) => <div class="card"><h3>{r.data.title}</h3><p>{r.data.blurb}</p></div>)}
   </div>
+
+  <h2 class="panels-heading">Our experiments</h2>
+  {panels.map((p, i) => (
+    <section class={`panel ${i % 2 ? 'flip' : ''}`}>
+      <div class="panel-photo"><img src={p.photo} alt={`${p.label} (placeholder photo)`} /></div>
+      <div class="panel-body">
+        <span class="panel-label">{p.label}</span>
+        <h3>{p.title}</h3>
+        <p>{p.text}</p>
+        <ul class="facts">{p.facts.map(([big, small]) => <li><strong>{big}</strong><span>{small}</span></li>)}</ul>
+        <p class="panel-link"><a href={p.link}>{p.linkText} →</a></p>
+      </div>
+    </section>
+  ))}
 </Base>
