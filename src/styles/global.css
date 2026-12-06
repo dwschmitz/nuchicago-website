@@ -39,7 +39,6 @@ h2 { margin-top: 2.5rem; }
 .tags { display: flex; gap: .4rem; flex-wrap: wrap; margin-top: .5rem !important; }
 .tag { background: #f3e4e4; color: var(--maroon); border-radius: 999px; padding: .1rem .7rem; font-size: .85rem; font-weight: 600; }
 .research-grid { grid-template-columns: repeat(auto-fill, minmax(13.5rem, 1fr)); }
-h1 .accent { color: var(--maroon); }
 .tags + p { margin-top: .6rem; }
 
 main img { max-width: 100%; height: auto; border-radius: .5rem; display: block; margin: 1.25rem 0; }
@@ -47,3 +46,9 @@ main img { max-width: 100%; height: auto; border-radius: .5rem; display: block; 
 .thumbs img { width: 7.5rem; height: 5rem; object-fit: cover; border-radius: .4rem; display: block; }
 .avatar.photo { display: block; overflow: hidden; padding: 0; background: #e6e4df; }
 .avatar.photo img { width: 100%; height: 100%; object-fit: cover; display: block; border-radius: 0; margin: 0; }
+
+.page-banner { background: var(--maroon); color: #fff; }
+.page-banner-inner { max-width: 64rem; margin: 0 auto; padding: 1.1rem 1.25rem; display: flex; align-items: center; gap: 1rem; }
+.page-banner img { width: 3rem; height: 3rem; flex: none; display: block; }
+.page-banner h1 { margin: 0; color: #fff; }
+@media (max-width: 600px) { .page-banner h1 { font-size: 1.7rem; } .page-banner img { width: 2.4rem; height: 2.4rem; } }

@@ -5,8 +5,7 @@ import { getCollection } from 'astro:content';
 const all = (await getCollection('people')).sort((a, b) => a.data.order - b.data.order);
 const roles = ['Faculty', 'Postdoc', 'Graduate Student', 'Undergraduate', 'Alumni'];
 ---
-<Base title="The nuChicago Group · Neutrino Physics">
-  <h1>The <span class="accent">nu</span>Chicago Group</h1>
+<Base title="The nuChicago Group · Neutrino Physics" heading="The nuChicago Group">
   {roles.map((role) => {
     const group = all.filter((p) => p.data.role === role);
     return group.length > 0 && (

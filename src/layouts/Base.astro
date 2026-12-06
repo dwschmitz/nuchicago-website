@@ -1,6 +1,6 @@
 ---
 import '../styles/global.css';
-const { title = 'Neutrino Physics · University of Chicago', description = 'Neutrino physics research at the University of Chicago.' } = Astro.props;
+const { title = 'Neutrino Physics · University of Chicago', description = 'Neutrino physics research at the University of Chicago.', heading } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const nav = [
   ['The nuChicago Group', '/people'], ['Research', '/research'], ['Publications', '/publications'],
@@ -25,6 +25,14 @@ const path = Astro.url.pathname.replace(base, '');
         ))}
       </nav>
     </header>
+    {heading && (
+      <div class="page-banner">
+        <div class="page-banner-inner">
+          <img src={`${base}/logo.png`} alt="" width="48" height="48" />
+          <h1>{heading}</h1>
+        </div>
+      </div>
+    )}
     <main><slot /></main>
     <footer class="site-footer">
       <p>Department of Physics &amp; Enrico Fermi Institute · The University of Chicago</p>

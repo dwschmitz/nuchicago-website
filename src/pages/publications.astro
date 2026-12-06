@@ -14,8 +14,7 @@ const MORE = {
 };
 const pubs = (await getCollection('publications')).sort((a, b) => (b.data.date ?? `${b.data.year}`).localeCompare(a.data.date ?? `${a.data.year}`));
 ---
-<Base title="Publications · Neutrino Physics">
-  <h1>Publications</h1>
+<Base title="Publications · Neutrino Physics" heading="Publications">
   <p class="meta">
     {GROUPS.map((g, i) => <><a href={`#${g.replace(/\s+/g, '-').toLowerCase()}`}>{TITLES[g]}</a>{i < GROUPS.length - 1 && ' · '}</>)}
   </p>

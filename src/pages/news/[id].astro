@@ -8,7 +8,7 @@ export async function getStaticPaths() {
 const { entry } = Astro.props;
 const { Content } = await render(entry);
 ---
-<Base title={`${entry.data.title} · Neutrino Physics`}>
+<Base title={`${entry.data.title} · Neutrino Physics`} heading="News">
   <h1>{entry.data.title}</h1>
   <p class="meta">{entry.data.date.toLocaleDateString('en-US', { dateStyle: 'long', timeZone: 'UTC' })}</p>
   <Content />
