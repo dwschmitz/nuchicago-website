@@ -61,3 +61,6 @@ main img { max-width: 100%; height: auto; border-radius: .5rem; display: block; 
 .card.nobel { padding: 1.25rem; }
 .card.nobel p { color: var(--ink); line-height: 1.55; }
 .nobel-year { font-size: 1.8rem; font-weight: 800; color: var(--maroon); letter-spacing: -.02em; margin-bottom: .4rem; }
+
+.contact-list { list-style: none; padding: 0; }
+.contact-list li { padding: .6rem 0; }
