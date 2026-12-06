@@ -31,10 +31,16 @@
   photo: bhat.png
   experiments: [DUNE, SBN]
   interests: "Low-energy neutrino physics and rare-event searches in LArTPCs, within the short- and long-baseline neutrino experiments at Fermilab."
-- id: student-1
-  name: Sam Sample
+- id: hinkle
+  name: Elise Hinkle
   role: Graduate Student
-  interests: Photodetector calibration
+  photo: hinkle.jpg
+  interests: "Measuring electron diffusion in the ProtoDUNE-SP LArTPC."
+- id: king
+  name: Matt King
+  role: Graduate Student
+  photo: king.png
+  interests: "Measuring the cross section of pion absorption in liquid argon using the LArIAT experiment."
 - id: alum-1
   name: Pat Past
   role: Alumni
