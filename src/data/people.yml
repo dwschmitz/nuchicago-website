@@ -30,12 +30,33 @@
   role: Postdoc
   photo: bhat.png
   experiments: [DUNE, SBN]
-  interests: "Low-energy neutrino physics and rare-event searches in LArTPCs, within the short- and long-baseline neutrino experiments at Fermilab."
-- id: student-1
-  name: Sam Sample
+- id: hinkle
+  name: Elise Hinkle
   role: Graduate Student
-  interests: Photodetector calibration
-- id: alum-1
-  name: Pat Past
+  photo: hinkle.jpg
+  experiments: [DUNE]
+- id: king
+  name: Matt King
+  role: Graduate Student
+  photo: king.png
+  experiments: [SBN]
+- id: jung
+  name: Mun Jung Jung
   role: Alumni
-  now: Research scientist, Example Lab
+  photo: jung.jpg
+  now: Chamberlain Fellow, LBNL
+- id: liu
+  name: Yinrui Liu
+  role: Alumni
+  photo: liu.jpg
+  now: Postdoc, Columbia University
+- id: miller
+  name: Katrina Miller
+  role: Alumni
+  photo: miller.jpg
+  now: Science Reporter, New York Times
+- id: putnam
+  name: Gray Putnam
+  role: Alumni
+  photo: putnam.png
+  now: Lederman Fellow, FNAL
