@@ -14,7 +14,7 @@ const news = defineCollection({
 
 const nobel = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/nobel' }),
-  schema: z.object({ year: z.number() }),
+  schema: z.object({ year: z.number(), topic: z.string().optional() }),
 });
 
 const people = defineCollection({
