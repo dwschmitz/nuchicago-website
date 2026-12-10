@@ -12,4 +12,4 @@ The SBND Collaboration is meeting all this week at Colorado State University in 
 
 ![A talk at the SBND collaboration meeting](../../assets/news/sbnd-collab-talk.jpg)
 
-![Collaboration members listening to presentations over pizza](../../assets/news/sbnd-collab-room.jpg)
+![SBND early-career researchers (students and postdocs) meet with the spokespersons and physics coordinators over lunch on Wednesday](../../assets/news/sbnd-collab-room.jpg)
