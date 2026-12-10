@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import { getCollection } from 'astro:content';
-import { Image } from 'astro:assets';
+import { Image, getImage } from 'astro:assets';
 import schematic from '../assets/research/sbn-schematic.jpg';
 import beamline from '../assets/research/sbn-beamline.jpg';
 import tpc from '../assets/research/sbnd-tpc.jpg';
@@ -28,6 +28,8 @@ const panels = [
     ],
   },
 ];
+const full = new Map();
+for (const p of panels) for (const g of p.gallery ?? []) full.set(g.cls, (await getImage({ src: g.img, width: 2000 })).src);
 ---
 <Base title="Research · Neutrino Physics">
   <h1>Research</h1>
@@ -40,7 +42,11 @@ const panels = [
     <section class={`panel ${i % 2 ? 'flip' : ''}`}>
       {p.gallery ? (
         <div class="panel-gallery">
-          {p.gallery.map((g) => <Image src={g.img} alt={g.alt} widths={[480, 960]} sizes="(max-width: 720px) 100vw, 500px" class={g.cls} />)}
+          {p.gallery.map((g) => (
+            <a href={full.get(g.cls)} class={`g-link ${g.cls}`} data-lightbox data-alt={g.alt}>
+              <Image src={g.img} alt={g.alt} widths={[480, 960]} sizes="(max-width: 720px) 100vw, 500px" />
+            </a>
+          ))}
         </div>
       ) : (
         <div class="panel-photo"><img src={p.photo} alt={`${p.label} (placeholder photo)`} /></div>
@@ -53,4 +59,18 @@ const panels = [
       </div>
     </section>
   ))}
+  <dialog id="lightbox" aria-label="Enlarged image"><img alt="" /></dialog>
+  <script>
+    const dlg = document.getElementById('lightbox') as HTMLDialogElement;
+    const big = dlg.querySelector('img') as HTMLImageElement;
+    document.querySelectorAll<HTMLAnchorElement>('a[data-lightbox]').forEach((a) => {
+      a.addEventListener('click', (e) => {
+        e.preventDefault();
+        big.src = a.href;
+        big.alt = a.dataset.alt ?? '';
+        dlg.showModal();
+      });
+    });
+    dlg.addEventListener('click', () => dlg.close());
+  </script>
 </Base>
